@@ -1827,4 +1827,6 @@
     <string name="connect_footer">Działa w tej samej sieci Wi-Fi lub Ethernet, przez hotspot tego telefonu i przez udostępnianie internetu przez USB. Sparowany komputer łączy się ponownie sam, nawet po restarcie lub zmianie adresu IP.</string>
     <string name="connect_download_pc">Pobierz BitChord na komputer</string>
     <string name="connect_download_pc_subtitle">Aplikacja na komputer, za darmo na GitHubie</string>
+    <string name="autoplay_in_recents">Autoodtwarzanie w Ostatnich</string>
+    <string name="autoplay_in_recents_subtitle">Utwory z autoodtwarzania też liczą się jako odtworzone; wyłącz, aby Ostatnie pokazywało tylko to, co wybrałeś.</string>
 </resources>

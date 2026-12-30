@@ -1746,4 +1746,6 @@
     <string name="connect_footer">适用于同一 Wi-Fi 或以太网、本手机的热点以及 USB 网络共享。已配对的电脑会自动重新连接，即使重启或 IP 地址变更后也一样。</string>
     <string name="connect_download_pc">下载电脑版 BitChord</string>
     <string name="connect_download_pc_subtitle">桌面应用，在 GitHub 上免费获取</string>
+    <string name="autoplay_in_recents">最近播放中的自动播放</string>
+    <string name="autoplay_in_recents_subtitle">自动播放选中的歌曲也会计入播放记录；关闭后，最近播放只保留你自己选的歌曲。</string>
 </resources>

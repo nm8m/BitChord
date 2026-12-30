@@ -328,6 +328,7 @@ fun SettingsScreen(
     val showQueueHistory by AppSettings.showQueueHistory.collectAsStateWithLifecycle()
     val swipeToPlayNext by AppSettings.swipeToPlayNext.collectAsStateWithLifecycle()
     val dontRepeatSuggestions by AppSettings.dontRepeatSuggestions.collectAsStateWithLifecycle()
+    val autoplayInRecents by AppSettings.autoplayInRecents.collectAsStateWithLifecycle()
     val preferMusicOnly by AppSettings.preferMusicOnly.collectAsStateWithLifecycle()
     val squareVideoThumbnails by AppSettings.squareVideoThumbnails.collectAsStateWithLifecycle()
     val hideRecents by AppSettings.hideRecents.collectAsStateWithLifecycle()
@@ -2140,6 +2141,21 @@ fun SettingsScreen(
                         )
                     },
                     onClick = { AppSettings.setDontRepeatSuggestions(!dontRepeatSuggestions) },
+                )
+            }
+            val autoplayRecentsTitle = stringResource(R.string.autoplay_in_recents)
+            row(autoplayRecentsTitle, "recents", "history", "autoplay") {
+                SettingsRow(
+                    icon = SfIcons.History,
+                    title = autoplayRecentsTitle,
+                    subtitle = stringResource(R.string.autoplay_in_recents_subtitle),
+                    trailing = {
+                        IosSwitch(
+                            checked = autoplayInRecents,
+                            onCheckedChange = AppSettings::setAutoplayInRecents,
+                        )
+                    },
+                    onClick = { AppSettings.setAutoplayInRecents(!autoplayInRecents) },
                 )
             }
             val stopMusicOnCloseTitle = stringResource(R.string.stop_music_on_close)

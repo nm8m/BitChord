@@ -1622,4 +1622,6 @@
     <string name="connect_footer">같은 Wi-Fi 또는 이더넷 네트워크, 이 휴대전화의 핫스팟, USB 테더링에서 작동합니다. 페어링한 PC는 다시 시작하거나 IP 주소가 바뀌어도 자동으로 다시 연결됩니다.</string>
     <string name="connect_download_pc">PC용 BitChord 다운로드</string>
     <string name="connect_download_pc_subtitle">데스크톱 앱, GitHub에서 무료</string>
+    <string name="autoplay_in_recents">최근 재생의 자동 재생</string>
+    <string name="autoplay_in_recents_subtitle">자동 재생이 고른 곡도 재생 기록에 남습니다. 끄면 최근 재생에는 직접 고른 곡만 남습니다.</string>
 </resources>

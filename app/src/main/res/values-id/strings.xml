@@ -1746,4 +1746,6 @@
     <string name="connect_footer">Berfungsi di jaringan Wi-Fi atau Ethernet yang sama, di hotspot ponsel ini, dan lewat tethering USB. PC yang sudah tersambung akan terhubung kembali sendiri, bahkan setelah dimulai ulang atau berganti alamat IP.</string>
     <string name="connect_download_pc">Unduh BitChord untuk PC</string>
     <string name="connect_download_pc_subtitle">Aplikasi desktop, gratis di GitHub</string>
+    <string name="autoplay_in_recents">Putar otomatis di Terbaru</string>
+    <string name="autoplay_in_recents_subtitle">Lagu dari putar otomatis juga dihitung diputar; matikan agar Terbaru hanya berisi yang kamu pilih sendiri.</string>
 </resources>

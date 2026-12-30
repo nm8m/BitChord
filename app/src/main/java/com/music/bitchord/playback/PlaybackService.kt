@@ -4885,7 +4885,12 @@ class PlaybackService : MediaLibraryService() {
     )
 
     private fun registerCurrentPlay() {
-        player?.currentMediaItem?.mediaId?.let(PlaybackTracker::onPlaying)
+        val item = player?.currentMediaItem
+        // A song AutoPlay chose is only history if the listener left that on:
+        // see AppSettings.autoplayInRecents. The play still happens, it just is
+        // not registered, so Recents stays what was actually chosen.
+        if (item?.queueTier == QueueTier.AUTOPLAY && !AppSettings.autoplayInRecents.value) return
+        item?.mediaId?.let(PlaybackTracker::onPlaying)
     }
 
     /**

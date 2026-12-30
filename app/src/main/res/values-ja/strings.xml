@@ -1747,4 +1747,6 @@
     <string name="connect_footer">同じWi-FiまたはEthernetネットワーク、このスマートフォンのテザリング、USBテザリングで利用できます。ペア設定したPCは、再起動やIPアドレスの変更後も自動で再接続します。</string>
     <string name="connect_download_pc">PC版BitChordをダウンロード</string>
     <string name="connect_download_pc_subtitle">デスクトップアプリ（GitHubで無料）</string>
+    <string name="autoplay_in_recents">最近再生した曲の自動再生</string>
+    <string name="autoplay_in_recents_subtitle">自動再生で選ばれた曲も再生済みとして記録されます。オフにすると「最近再生した曲」には自分で選んだ曲だけが残ります。</string>
 </resources>

@@ -1781,4 +1781,6 @@
     <string name="connect_footer">Fonctionne sur le même réseau Wi-Fi ou Ethernet, sur le point d’accès de ce téléphone et en partage de connexion USB. Un PC associé se reconnecte tout seul, même après un redémarrage ou un changement d’adresse IP.</string>
     <string name="connect_download_pc">Télécharger BitChord pour PC</string>
     <string name="connect_download_pc_subtitle">L’app de bureau, gratuite sur GitHub</string>
+    <string name="autoplay_in_recents">Lecture automatique dans Récents</string>
+    <string name="autoplay_in_recents_subtitle">Les titres de la lecture automatique comptent aussi comme écoutés ; désactivez pour que Récents ne garde que vos choix.</string>
 </resources>

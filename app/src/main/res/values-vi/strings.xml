@@ -1686,4 +1686,6 @@
     <string name="connect_footer">Hoạt động trên cùng mạng Wi-Fi hoặc Ethernet, qua điểm phát sóng của điện thoại này và chia sẻ kết nối qua USB. Máy tính đã ghép đôi sẽ tự kết nối lại, kể cả sau khi khởi động lại hoặc đổi địa chỉ IP.</string>
     <string name="connect_download_pc">Tải BitChord cho máy tính</string>
     <string name="connect_download_pc_subtitle">Ứng dụng máy tính, miễn phí trên GitHub</string>
+    <string name="autoplay_in_recents">Tự động phát trong Gần đây</string>
+    <string name="autoplay_in_recents_subtitle">Bài do tự động phát chọn cũng được tính là đã phát; tắt để Gần đây chỉ còn những bài bạn tự chọn.</string>
 </resources>

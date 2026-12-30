@@ -1640,4 +1640,6 @@
     <string name="connect_footer">Fungerar i samma Wi-Fi- eller Ethernet-nätverk, via telefonens surfzon och via USB-internetdelning. En parkopplad dator återansluter själv, även efter omstart eller byte av IP-adress.</string>
     <string name="connect_download_pc">Ladda ner BitChord för dator</string>
     <string name="connect_download_pc_subtitle">Datorappen, gratis på GitHub</string>
+    <string name="autoplay_in_recents">Automatisk uppspelning i Senaste</string>
+    <string name="autoplay_in_recents_subtitle">Låtar som automatisk uppspelning väljer räknas också som spelade; stäng av för att Senaste bara ska visa det du valt själv.</string>
 </resources>

@@ -620,6 +620,17 @@ object AppSettings {
     val dontRepeatSuggestions = MutableStateFlow(false)
 
     /**
+     * Whether AutoPlay's own picks are written to the account's history like a
+     * song played from the queue.
+     *
+     * That history is what Recents shows and what the recommendations are built
+     * from, so a long autoplay run ends up filling Recents with tracks the
+     * listener never chose. Off, they still play; they are simply not
+     * registered.
+     */
+    val autoplayInRecents = MutableStateFlow(true)
+
+    /**
      * Music videos are replaced by their audio track, from an installed addon
      * when one has it and YouTube Music's own audio version otherwise — see
      * [com.music.bitchord.playback.MusicOnlyPlayback].
@@ -1353,6 +1364,7 @@ object AppSettings {
         showQueueHistory.value = prefs.getBoolean(KEY_SHOW_QUEUE_HISTORY, false)
         swipeToPlayNext.value = prefs.getBoolean(KEY_SWIPE_TO_PLAY_NEXT, false)
         dontRepeatSuggestions.value = prefs.getBoolean(KEY_DONT_REPEAT_SUGGESTIONS, false)
+        autoplayInRecents.value = prefs.getBoolean(KEY_AUTOPLAY_IN_RECENTS, true)
         preferMusicOnly.value = prefs.getBoolean(KEY_PREFER_MUSIC_ONLY, false)
         hideRecents.value = prefs.getBoolean(KEY_HIDE_RECENTS, false)
         hideHomeVideos.value = prefs.getBoolean(KEY_HIDE_HOME_VIDEOS, false)
@@ -1946,6 +1958,11 @@ object AppSettings {
     fun setDontRepeatSuggestions(value: Boolean) {
         dontRepeatSuggestions.value = value
         prefs.edit().putBoolean(KEY_DONT_REPEAT_SUGGESTIONS, value).apply()
+    }
+
+    fun setAutoplayInRecents(value: Boolean) {
+        autoplayInRecents.value = value
+        prefs.edit().putBoolean(KEY_AUTOPLAY_IN_RECENTS, value).apply()
     }
 
     fun setPreferMusicOnly(value: Boolean) {
@@ -2932,6 +2949,7 @@ object AppSettings {
     private const val KEY_SHOW_QUEUE_HISTORY = "show_queue_history"
     private const val KEY_SWIPE_TO_PLAY_NEXT = "swipe_to_play_next"
     private const val KEY_DONT_REPEAT_SUGGESTIONS = "dont_repeat_suggestions"
+    private const val KEY_AUTOPLAY_IN_RECENTS = "autoplay_in_recents"
     private const val KEY_PREFER_MUSIC_ONLY = "prefer_music_only"
     private const val KEY_HIDE_RECENTS = "hide_recents"
     private const val KEY_HIDE_HOME_VIDEOS = "hide_home_videos"

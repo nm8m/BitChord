@@ -1775,4 +1775,6 @@
     <string name="connect_footer">Funktioniert im selben WLAN- oder Ethernet-Netzwerk, über den Hotspot dieses Telefons und per USB-Tethering. Ein gekoppelter PC verbindet sich von selbst wieder, auch nach einem Neustart oder einem Wechsel der IP-Adresse.</string>
     <string name="connect_download_pc">BitChord für PC herunterladen</string>
     <string name="connect_download_pc_subtitle">Die Desktop-App, kostenlos auf GitHub</string>
+    <string name="autoplay_in_recents">Autoplay in Zuletzt gehört</string>
+    <string name="autoplay_in_recents_subtitle">Auch Titel aus Autoplay zählen als gehört; ausschalten, damit Zuletzt gehört nur zeigt, was du selbst gewählt hast.</string>
 </resources>

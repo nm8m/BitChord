@@ -1785,4 +1785,6 @@
     <string name="connect_footer">פועל באותה רשת Wi-Fi או Ethernet, בנקודה החמה של הטלפון ובשיתוף אינטרנט דרך USB. מחשב משויך מתחבר מחדש בעצמו, גם אחרי הפעלה מחדש או שינוי כתובת IP.</string>
     <string name="connect_download_pc">הורדת BitChord למחשב</string>
     <string name="connect_download_pc_subtitle">אפליקציית המחשב, בחינם ב-GitHub</string>
+    <string name="autoplay_in_recents">הפעלה אוטומטית ב\'לאחרונה\'</string>
+    <string name="autoplay_in_recents_subtitle">שירים שההפעלה האוטומטית בוחרת נספרים גם הם כמושמעים; כבו כדי ש\'לאחרונה\' יציג רק את מה שבחרתם.</string>
 </resources>
