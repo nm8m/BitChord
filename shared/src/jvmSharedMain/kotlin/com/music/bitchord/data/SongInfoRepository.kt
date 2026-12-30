@@ -54,6 +54,18 @@ fun compactCount(raw: String): String {
     return if (tenth == 0L) "$whole$suffix" else "$whole$separator$tenth$suffix"
 }
 
+/** YouTube's own id shape. An imported file's id is its `content://` or `file://` URI instead. */
+private val YOUTUBE_VIDEO_ID = Regex("[A-Za-z0-9_-]{11}")
+
+/**
+ * Whether this track names a YouTube upload that can be looked up.
+ *
+ * A downloaded copy keeps the upload's id and only adds a [Song.localUri] to
+ * it, so it is looked up like any other track; only a file with no upload
+ * behind it — an import, or a remote/WebDAV stream — has nothing to ask for.
+ */
+internal fun hasYoutubeUpload(song: Song): Boolean = YOUTUBE_VIDEO_ID.matches(song.videoId)
+
 /** Loaded only when requested. Counts belong to this exact upload, never a search match. */
 object SongInfoRepository {
     private val client = HttpClient(OkHttp) {
@@ -62,7 +74,7 @@ object SongInfoRepository {
     }
 
     suspend fun load(song: Song): SongInfo = withContext(Dispatchers.IO) {
-        if (song.localUri != null || !Regex("[A-Za-z0-9_-]{11}").matches(song.videoId)) {
+        if (!hasYoutubeUpload(song)) {
             return@withContext SongInfo(album = song.albumName)
         }
         val statistics = async {
