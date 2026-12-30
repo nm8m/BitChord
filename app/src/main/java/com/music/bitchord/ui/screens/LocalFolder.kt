@@ -30,6 +30,7 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.DownloadDone
+import androidx.compose.material.icons.rounded.PlaylistAdd
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FileUpload
@@ -128,6 +129,14 @@ class LocalFolder(
     /** An album or artist held — its menu, with the rows it covers in hand. */
     val onGroupLongPress: (LocalGroup) -> Unit,
     val onDelete: ((List<Song>) -> Unit)? = null,
+
+    /**
+     * Files the selected tracks into a playlist, account or device as the
+     * picker offers. Separate from [onDelete] because a download being filed
+     * away is the same gesture as one being thrown away, and only one of the
+     * two should be destructive.
+     */
+    val onAddToPlaylist: ((List<Song>) -> Unit)? = null,
     /** Copies the selection to WebDAV; null (no server configured) hides the action. */
     val onUpload: ((List<Song>) -> Unit)? = null,
     /**
@@ -842,6 +851,15 @@ internal fun LocalFolderSelectionBar(
             color = if (dark) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),
         )
+        folder.onAddToPlaylist?.let { add ->
+            SelectionAction(
+                icon = Icons.Rounded.PlaylistAdd,
+                label = stringResource(R.string.add_to_playlist),
+                color = MaterialTheme.colorScheme.primary,
+                enabled = count > 0,
+                onClick = { add(chosen()) },
+            )
+        }
         folder.onUpload?.let { upload ->
             SelectionAction(
                 icon = Icons.Rounded.FileUpload,

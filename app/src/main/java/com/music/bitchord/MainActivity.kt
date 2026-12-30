@@ -3508,6 +3508,14 @@ private fun BitChordApp(
                                         } else {
                                             null
                                         },
+                                        // The same picker the queue uses: it already knows
+                                        // how to file several tracks at once, into the
+                                        // account's playlists or the device's own.
+                                        onAddToPlaylist = if (isDownloads) {
+                                            { selected -> queuePlaylistSongs = selected }
+                                        } else {
+                                            null
+                                        },
                                         onUpload = if (isDownloads &&
                                             com.music.bitchord.data.webdav.WebDavConfig.isConfigured(webdavUrl)
                                         ) {
