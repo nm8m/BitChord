@@ -117,6 +117,7 @@ object OfflinePlaylists {
             songs = songs.filter { it.localUri != null }.distinctBy { it.localUri }.map { it.stored() },
         )
         mutate { it + playlist }
+        PlaylistRecency.record(listOf(playlist.id))
         return playlist
     }
 
@@ -130,6 +131,7 @@ object OfflinePlaylists {
         val incoming = songs.filter { it.localUri != null }.distinctBy { it.localUri }
         var added = 0
         var alreadyThere = 0
+        val took = HashSet<String>()
         mutate { list ->
             list.map { playlist ->
                 if (playlist.id !in ids) return@map playlist
@@ -140,10 +142,12 @@ object OfflinePlaylists {
                     return@map playlist
                 }
                 added++
+                took += playlist.id
                 // Liked keeps its newest first, as a like from the menu does.
                 playlist.copy(songs = if (playlist.isLiked) fresh + playlist.songs else playlist.songs + fresh)
             }
         }
+        PlaylistRecency.record(took)
         return AddResult(added, alreadyThere)
     }
 
