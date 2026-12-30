@@ -752,7 +752,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * on a round trip before the heart fills reads as the tap not having
      * registered, and people tap again.
      */
-    fun setLike(videoId: String, status: LikeStatus) {
+    fun setLike(videoId: String, status: LikeStatus, song: Song? = null) {
         if (!requireSignIn()) return
         val previous = likeStatusOf(videoId)
         if (previous == status) return
@@ -763,7 +763,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 onSuccess = {
                     // Liked Music is now out of date either way.
                     libraryStale = true
-                    if (status != LikeStatus.LIKE) dropFromLikedLists(videoId)
+                    if (status != LikeStatus.LIKE) {
+                        dropFromLikedLists(videoId)
+                    } else if (song != null) {
+                        addToLikedLists(song)
+                    }
                     // Clearing the heart means forgetting the song, not
                     // demoting it — see [forgetFromLibrary].
                     val unliked = previous == LikeStatus.LIKE &&
@@ -833,6 +837,47 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
     }
+
+    /**
+     * Puts a track that was just liked into the liked lists already on screen.
+     *
+     * [dropFromLikedLists] does the mirror job when the heart is cleared. Without
+     * this one a new like only appeared once Liked Music had been fetched again
+     * (see [libraryStale]), a whole library round trip away, and people tapped
+     * the heart a second time before it landed. Newest first, the order YouTube
+     * itself uses for the list.
+     */
+    private fun addToLikedLists(song: Song) {
+        val library = (_library.value as? UiState.Success)?.data
+        if (library != null && library.likedSongs.none { it.videoId == song.videoId }) {
+            _library.value = UiState.Success(
+                library.copy(likedSongs = listOf(song) + library.likedSongs),
+            )
+        }
+        _detailStack.value = _detailStack.value.map { page ->
+            val songs = (page.songs as? UiState.Success)?.data
+            val alreadyThere = songs == null || songs.any { it.videoId == song.videoId }
+            if (page.browseId != YtMusicRepository.LIKED_MUSIC || songs == null || alreadyThere) {
+                page
+            } else {
+                page.copy(songs = UiState.Success(listOf(song) + songs))
+            }
+        }
+    }
+
+    /**
+     * As [toggleLike], for a caller that already holds the song — the player does
+     * — so a new like can join the liked lists on screen straight away.
+     */
+    fun toggleLike(song: Song) = setLike(
+        song.videoId,
+        if (likeStatusOf(song.videoId) == LikeStatus.LIKE) {
+            LikeStatus.INDIFFERENT
+        } else {
+            LikeStatus.LIKE
+        },
+        song,
+    )
 
     /** The heart: liked becomes neutral, anything else becomes liked. */
     fun toggleLike(videoId: String) = setLike(

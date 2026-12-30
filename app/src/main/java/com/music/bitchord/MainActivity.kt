@@ -1081,7 +1081,7 @@ private fun BitChordApp(
     }
     val toggleLikeOf: (Song) -> Unit = { song ->
         // YouTube downloads retain their account identity.
-        if (song.usesDeviceLikes(signedIn)) OfflinePlaylists.toggleLike(song) else viewModel.toggleLike(song.videoId)
+        if (song.usesDeviceLikes(signedIn)) OfflinePlaylists.toggleLike(song) else viewModel.toggleLike(song)
     }
     // Which tracks are being held on YouTube's own upload, so the player's menu
     // offers the way back out of a revert rather than the revert again.
