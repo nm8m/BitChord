@@ -47,7 +47,10 @@ import androidx.compose.material.icons.rounded.KeyboardArrowDown
 @Composable
 internal fun SongInfoDialog(song: Song, onDismiss: () -> Unit) {
     var retry by remember(song.videoId) { mutableIntStateOf(0) }
-    val info by produceState<SongInfo?>(null, song, retry) {
+    // Keyed on the track, not the whole [Song]: the player re-emits the item it
+    // is playing as its links and download state resolve, and reloading then
+    // blanked the rows back to spinners mid-read (issue #2751).
+    val info by produceState<SongInfo?>(null, song.videoId, retry) {
         value = null
         value = SongInfoRepository.load(song)
     }
